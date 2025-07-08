@@ -21,8 +21,45 @@ https://tibia.fandom.com/wiki/Chicken
 ```
 
 App will scrap data about these monsters and save output to json file:
-```
-
+```json
+[
+    {
+        "charmPoints": 25,
+        "creatureClass": "Slime",
+        "creatureClassification": "Blobs",
+        "experience": 250,
+        "health": 250,
+        "name": "Acid Blob",
+        "resistances": {
+            "Death": 100,
+            "Earth": 100,
+            "Energy": -10,
+            "Fire": -10,
+            "Ice": 20
+        },
+        "version": "8.40"
+    },
+    {
+        "charmPoints": 5,
+        "creatureClass": "Mammal",
+        "creatureClassification": "Mustelids",
+        "experience": 5,
+        "health": 23,
+        "name": "Badger",
+        "resistances": null,
+        "version": "7.4"
+    },
+    {
+        "charmPoints": 5,
+        "creatureClass": "Bird",
+        "creatureClassification": "Birds",
+        "experience": 0,
+        "health": 15,
+        "name": "Chicken",
+        "resistances": null,
+        "version": "7.5"
+    }
+]
 ```
 
 ## How To Use

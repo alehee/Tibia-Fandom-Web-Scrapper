@@ -19,6 +19,10 @@ for url in urls:
     creature = tibiaFandomScrapper.scrap(url)
     creatures.append(creature)
 
-json_string = json.dumps([ob.__dict__ for ob in creatures])
-with open("storage.json", "w") as file:
+json_string = json.dumps(
+    [ob.__dict__ for ob in creatures], 
+    sort_keys=True, 
+    indent=4
+)
+with open("out.json", "w") as file:
     file.write(json_string)

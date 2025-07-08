@@ -10,9 +10,7 @@ class Creature:
         creatureClassification=None,
         charmPoints=None,
         resistances=None,
-        color=None,
         version=None,
-        image=None
     ):
         self.name = name
         self.experience = experience
@@ -21,12 +19,10 @@ class Creature:
         self.creatureClassification = creatureClassification
         self.charmPoints = charmPoints
         self.resistances = resistances
-        self.color = color
         self.version = version
-        self.image = image
     
     def __str__(self):
-        return f'Name: {self.name}, Experience: {self.experience}, Health: {self.health}, Class: {self.creatureClass}, Classification: {self.creatureClassification}, Charm Points: {self.charmPoints}, Resistances: {self.resistances}, Color: {self.color}, Version: {self.version}, Image: {self.image}'
+        return f'Name: {self.name}, Experience: {self.experience}, Health: {self.health}, Class: {self.creatureClass}, Classification: {self.creatureClassification}, Charm Points: {self.charmPoints}, Resistances: {self.resistances}, Version: {self.version}'
     
     def toJSON(self):
         return json.dumps(
@@ -37,7 +33,7 @@ class Creature:
         )
     
     def toSheetString(self):
-        return f'{self.name};{self.experience};{self.health};{self.creatureClass};{self.creatureClassification};{self.charmPoints};{self.resistances};{self.color};{self.version};{self.image}'
+        return f'{self.name};{self.experience};{self.health};{self.creatureClass};{self.creatureClassification};{self.charmPoints};{self.resistances};{self.version}'
     
     def addName(self, name):
         self.name = name
@@ -60,11 +56,5 @@ class Creature:
     def addResistances(self, resistances):
         self.resistances = resistances
 
-    def addColor(self, color):
-        self.color = color
-
     def addVersion(self, version):
         self.version = version
-
-    def addImage(self, image):
-        self.image = image

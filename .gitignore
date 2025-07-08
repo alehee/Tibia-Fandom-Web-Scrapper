@@ -211,5 +211,6 @@ __marimo__/
 
 # Project specifics
 in.txt
+in_backup.txt
 out.json
 Ignored/

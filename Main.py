@@ -2,6 +2,7 @@ import sys
 import json
 from pathlib import Path
 from CreatureScrapper import CreatureScrapper
+from ListScrapper import ListScrapper
 
 VERSION = '1.1'
 AVAILABLE_COMMANDS = ['creature', 'list']
@@ -36,6 +37,15 @@ def scrapCreatures():
 
 def scrapList():
     print(f'Scrapping list of creatures from tibia.fandom')
+
+    # Few settings to adjust
+    url = 'https://tibia.fandom.com/wiki/List_of_Creatures'
+    skipQuestionMarked = True
+
+    listScrapper = ListScrapper(url, skipQuestionMarked)
+    listEntries = listScrapper.scrap()
+
+    print(listEntries)
 
     # TODO
 

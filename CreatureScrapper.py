@@ -3,7 +3,7 @@ from urllib.request import urlopen
 import re
 from Models.Creature import Creature
 
-class TibiaFandomScrapper:
+class CreatureScrapper:
     def __init__(self):
         self.creature = Creature()
 

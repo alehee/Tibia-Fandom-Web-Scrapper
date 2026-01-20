@@ -8,6 +8,7 @@ class ListScrapper:
         self.url = url
         self.skipQuestionMarked = skipQuestionMarked
         self.listEntries = []
+        self.REGEX_HREF = r'href="([^"]+)"'
 
     def scrap(self):
         page = urlopen(self.url)
@@ -25,7 +26,15 @@ class ListScrapper:
         return self.listEntries
     
     def scrapRow(self, row):
+        href = None
         cols = row.findAll('td')
-        print(cols)
-        # TODO
-        return None
+        for col in cols:
+            if href is not None:
+                break
+            anchors = col.findAll('a', href=True)
+            if len(anchors) > 0:
+                for a in anchors:
+                    print(a['href'])
+                    # TODO
+
+        return href

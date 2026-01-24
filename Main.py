@@ -6,6 +6,7 @@ from ListScrapper import ListScrapper
 
 VERSION = '1.1'
 AVAILABLE_COMMANDS = ['creature', 'list']
+TIBIA_FANDOM_URL = 'https://tibia.fandom.com/wiki/List_of_Creatures'
 
 def scrapCreatures():
     print(f'Scrapping creatures from `in.txt` file')
@@ -38,16 +39,11 @@ def scrapCreatures():
 def scrapList():
     print(f'Scrapping list of creatures from tibia.fandom')
 
-    # Few settings to adjust
-    url = 'https://tibia.fandom.com/wiki/List_of_Creatures'
-    skipQuestionMarked = True
-
-    listScrapper = ListScrapper(url, skipQuestionMarked)
+    listScrapper = ListScrapper(TIBIA_FANDOM_URL)
     listEntries = listScrapper.scrap()
 
-    print(listEntries)
-
-    # TODO
+    with open('list.txt', 'w') as file:
+        file.writelines(entry + "\n" for entry in listEntries)
 
 
 print(f'*** Tibia-Fandom-Web-Scrapper v. {VERSION} ***')

@@ -1,7 +1,7 @@
 # Tibia Fandom Web Scrapper
 
 ## Description
-Simple web scrapper fetching data about creatures from **Tibia** -> the MMO game from [Tibia Wiki](https://tibia.fandom.com).
+Simple web scrapper fetching data about creatures from **Tibia** -> the MMO game from [Tibia Fandom](https://tibia.fandom.com).
 
 Reading basic bestiary information about inputed creatures by it's URL.
 
@@ -11,9 +11,16 @@ Reading basic bestiary information about inputed creatures by it's URL.
 ## Dependencies
 * [beautifulsoup4](https://pypi.org/project/beautifulsoup4/)
 
-## Example
+## Commands
 
-Input URLs of creatures to scrap, e.g:
+Available commands:
+
+- `creature` - scraps basic bestiary information, main functionality of the scrapper
+- `list` - scraps list of urls leading to creatures on Tibia Fandom, can be used for further bestiary scrapping
+
+## Creature scrapping example
+
+Input URLs (or scrap it with `list` command) of creatures to scrap, e.g:
 ```
 https://tibia.fandom.com/wiki/Acid_Blob
 https://tibia.fandom.com/wiki/Badger
@@ -67,14 +74,18 @@ App will scrap data about these monsters and save output to json file:
 1. Clone `main` branch of the project on your device
 2. Install required dependencies (check [dependencies](#dependencies))
 3. Create `in.txt` file in project directory
-4. Place creatures URLs to scrap in the `in.txt` file (check [example](#example))
-5. Run `py Main.py`
-6. Check your output in `out.json` file
+4. Place creatures URLs to scrap in the `in.txt` file (check [example](#creature-scrapping-example)) or scrap the whole list with `list` command
+5. Choose command you want to run (check [commands](#commands))
+6. Run `py Main.py [command]`
+7. Check your output in `out.json` file or `list.txt` based on which command you are using
 
 ## Changelog
 
+* **1.1**
+  * `list` command -> scrapping list of Creatures urls
+
 * **1.0**
-  * scrapping data about Creatures:
+  * `creature` command -> scrapping data about Creatures:
     * name
     * experience
     * health

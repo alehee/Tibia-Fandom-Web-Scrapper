@@ -214,5 +214,7 @@ in.txt
 in_backup.txt
 out.json
 out_backup.json
+list.txt
+list_backup.txt
 Ignored/
 Scripts/

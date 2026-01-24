@@ -1,14 +1,12 @@
 from bs4 import BeautifulSoup
 from urllib.request import urlopen
-import re
 from Models.ListEntry import ListEntry
 
 class ListScrapper:
-    def __init__(self, url, skipQuestionMarked):
+    def __init__(self, url):
         self.url = url
-        self.skipQuestionMarked = skipQuestionMarked
         self.listEntries = []
-        self.REGEX_HREF = r'href="([^"]+)"'
+        self.HREF_BASE = 'https://tibia.fandom.com'
 
     def scrap(self):
         page = urlopen(self.url)
@@ -34,7 +32,8 @@ class ListScrapper:
             anchors = col.findAll('a', href=True)
             if len(anchors) > 0:
                 for a in anchors:
-                    print(a['href'])
-                    # TODO
+                    tempHref = a['href']
+                    if tempHref.startswith("/wiki/"):
+                        href = self.HREF_BASE + tempHref
 
         return href
